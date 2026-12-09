@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>스피드 유의어 매칭 (31~40과)</title>
+<meta name="claude:search" content="해커스 수능 심화 단어와 유의어 31과부터 40과까지의 스피드 유의어 매칭 게임입니다. 과를 고르면 그 과의 모든 단어와 유의어가 한 판에 나오고, 단어와 유의어를 차례로 눌러 짝을 맞춥니다. 타이머와 최고 기록이 있는 카드 맞추기 퀴즈 스타일입니다.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<style>
+:root{--bg:#f5f4f4;--bgi:radial-gradient(ellipse 80% 60% at 50% 50%,#f8c6d6 0%,#f6dde4 45%,#f5f4f4 85%);--fg:#6b3a4c;--card:#ffffff;--bd:#f3d3de;--ac:#f48fb1;--ok:#4aa57a;--okb:#e8f7ee;--no:#e0527a;--mu:#b58496;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+
+*{box-sizing:border-box;font-weight:400!important}body{margin:0;background:var(--bg);background:var(--bgi) fixed;color:var(--fg);font:20px/1.4 "Jua","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.w{max-width:640px;margin:0 auto;padding:16px;position:relative;z-index:1}
+h1{font-size:30px;margin:8px 0 6px}p.s{color:var(--mu);margin:0 0 18px;font-size:17px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.l{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:22px 16px;box-shadow:0 3px 0 var(--bd);text-align:left;color:var(--fg);font:inherit;cursor:pointer}
+.l b{display:block;font-size:28px}.l span{font-size:16px;color:var(--mu)}
+.bar{font-size:19px;position:sticky;top:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--bg) 60%,transparent);backdrop-filter:blur(6px);display:flex;justify-content:space-between;align-items:center;padding:8px 0;z-index:5;font-weight:600}
+.bar button{background:none;border:1px solid var(--bd);color:var(--fg);border-radius:10px;padding:8px 14px;font:inherit;font-size:17px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.c{display:flex;flex-direction:column;gap:9px}
+.t{background:var(--card);border:1px solid var(--bd);color:var(--fg);border-radius:16px;padding:12px 8px;font:inherit;font-size:20px;min-height:62px;cursor:pointer;word-break:break-word}
+.t.sel{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}
+.t.done{background:var(--okb);border-color:var(--ok);color:var(--ok);opacity:.55;pointer-events:none}
+.t.bad{animation:sh .3s;border-color:var(--no)}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.st{text-align:center;padding-top:10vh}.st h1{font-size:34px}.st p{font-size:28px;margin:18px 0}.st button{background:none;border:0;padding:0;width:190px;margin:10px 0;cursor:pointer;animation:bob 1.3s ease-in-out infinite}.st svg{width:100%;display:block}@keyframes bob{50%{transform:translateY(-12px) scale(1.06)}}
+.tb{height:6px;background:var(--bd);border-radius:3px;overflow:hidden;margin:0 0 8px}.tb i{display:block;height:100%;width:100%;background:var(--ac)}.ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:700;color:var(--ac);background:rgba(255,246,249,.8);z-index:20}.ml{font-size:17px;text-align:left;padding:5px 0;border-bottom:1px solid var(--bd)}
+.r{text-align:center;padding:30px 10px}.r .big{font-size:60px;font-weight:700;color:var(--ac)}
+.r button{margin:6px;background:var(--ac);color:#fff;border:0;border-radius:10px;padding:16px 26px;font:inherit;font-weight:600}
+</style></head><body><div class="w" id="app"></div>
+<script>
+var D={
+31:"concern=anxiety, worry;relative=comparative;settle=establish, resolve;innovation=revolution, transformation;obtain=gain, acquire;facility=establishment, installation;sufficient=ample, enough;ultimately=eventually, finally;subordinate=inferior, junior;proportion=percentage, fraction;stroke=hit, blow;analogy=metaphor, similarity;resume=restart, begin again;undermine=weaken, impair;indigenous=native, aboriginal;sentiment=feeling, emotion;constraint=restriction, limitation;ambiguity=vagueness, obscurity;exaggerate=overstate, inflate;tackle=deal with, take on;altruism=selflessness, benevolence;feminine=womanly, womanlike;recess=break, rest;extracurricular=after school;mindful=aware, conscious;sniff=smell, snuff;provoke=evoke, arouse;stroll=walk, ramble;resign=quit, step back;squash=crush, compress;fortify=strengthen, reinforce;pessimism=defeatism, negative thinking;instill=inculcate, implant;corridor=passage, hallway;swear=vow, promise",
+32:"approach=method, access;comprehend=understand, grasp;represent=symbolize, stand for;preference=favor, inclination;numerous=plenty of, abundant;blow=move;steady=stable, constant;peer=colleague, fellow;reverse=flip over, overturn;flexible=elastic, adaptable;density=denseness, thickness;breakthrough=advance, progress;vertical=upright, perpendicular;moral=ethical, virtuous;persist=persevere, carry on;dismiss=discharge, fire;remedy=cure, treatment;feast=banquet, festival;quarrel=disagreement, argument;anchor=hold in place, fasten;superstition=myth, unfounded belief;spectrum=range, scope;erupt=explode, blow up;degrade=break down, demean;intersect=cross, cut across;blast=explosion, eruption;implement=carry out, put into action;punctuate=interrupt, suspend;revolve=rotate, go round;proactive=enterprising, aggressive;correlation=connection, association;extraordinary=unusual, exceptional;triumphantly=admirably, attractively;horn=siren;hedge=fence, shrubbery",
+33:"access=approach, admission;alternative=substitute, option;note=notice, observe;adopt=accept, embrace;confuse=bewilder, puzzle;severe=serious, grave;expense=charge, cost;procedure=process, step;initial=first, earliest;urge=demand, push for;anticipate=expect, predict;abundant=plentiful, ample;corporation=business, company;drain=remove water, strain;stir=mix, blend;bully=intimidate, threaten;deplete=exhaust, use up;elaborate=detailed, sophisticated;probe=investigate, examine;stack=pile up, load;invade=attack, trespass;drawback=disadvantage, defect;sacred=holy, divine;propel=push, drive;scope=extent, reach;medicinal=curative;mobilize=assemble, put into action;simultaneously=concurrently, at the same time;reckless=careless, negligent;amplify=intensify, increase;chronic=persistent, incessant;swamp=marsh, bog;compliance=obedience, conformity;brevity=conciseness, briefness;telegraph=telegram",
+34:"cover=include, contain;preserve=maintain, protect;phrase=group of words;grateful=appreciative, thankful;constant=consistent, steady;compete=fight, challenge;identical=same, equal;imply=suggest, indicate;agriculture=farming, cultivation;virtual=simulated, computer-generated;mammal=animal, beast;withdraw=revoke, retract;athletic=relating to sports;hostile=adversarial, unfriendly;niche=corner;reluctant=unwilling, disinclined;cuisine=food, dish;commodity=goods, product;meditation=contemplation, introspection;starve=die from hunger;invariable=unchanging;homogeneous=unvarying, akin;virtue=goodness;rotate=revolve, spin;zeal=enthusiasm, devotion;unintentional=inadvertent, accidental;jury=people who judge;wicked=bad, evil;germinate=sprout, grow;anecdote=story, tale;rigorous=harsh, strict;anarchy=disorder, chaos;evacuation=withdrawal, clearing;heredity=biological inheritance;ordeal=hardship, difficulty",
+35:"suppose=presume, assume;resource=source, wealth;disturb=interrupt, distract;contribute=assist, donate;release=emit, liberate;internal=within, inner;possess=own, occupy;illusion=fantasy, confusion;scent=smell, odor;pedestrian=walker, passerby;spare=grant, afford;adversity=hardship, difficulty;spill=pour, disclose;coordinate=organize, match;originate=derive, stem;contour=outline;delicate=gentle, fine;personnel=staff, employees;communal=public, shared;leisurely=casually, unhurriedly;shiver=tremble, shake;geometry=branch of mathematics;litter=rubbish, trash;exclusive=unshared, restricted;abolish=abrogate, eliminate;arrogance=conceit, overbearing pride;temperate=mild, moderate;stitch=sew;portable=mobile, movable;spouse=married partner;whereas=while, on the contrary;archive=file, record;impending=approaching, imminent;hook=attach, hitch;rot=decay, decompose",
+36:"demand=request, call;complex=complicated, intricate;fashion=trend, fad;status=position, prestige;isolation=seclusion, segregation;principal=major, main;inherent=innate, intrinsic;convey=impart, communicate;diminish=reduce, lessen;component=part, element;combine=unite, integrate;combat=battle, war;artifact=antique, craft;disorder=illness, disease;credibility=reliability, trustworthiness;resemble=look like;vegetation=plant life;fatal=mortal, deadly;forecast=prediction;inhibit=restrict, restrain;outweigh=override, dominate;intimate=familiar, close;superficial=shallow, apparent;cite=quote, refer to;sneak=creep, crawl;flourish=thrive, prosper;surplus=excess;adhere=stick, cling;junction=intersection, connection;withhold=reserve, hold back;thread=thin strand;symmetry=balance, equilibrium;ideology=belief, creed;warehouse=storage place;volatile=changeable, unstable",
+37:"figure=character, digit;contemporary=modern, current;recommend=advise, suggest;diversity=variety, difference;progress=proceed, advance;fake=false, counterfeit;authority=power, control;legal=judicial, legislative;stem=stalk, branch;priority=preference, first concern;forbid=ban, prohibit;utility=practicality, usefulness;tuition=education costs;activate=spark, initiate;overestimate=exaggerate, amplify;attentive=alert, thoughtful;legitimate=proper, lawful;overtake=pass, come upon;sensible=practical, rational;misplace=lose, mislay;finalize=finish, conclude;omit=leave out, skip;ubiquitous=omnipresent, universal;strain=pressure, tension;sincerity=honesty, genuineness;tenant=resident, occupant;immigrate=migrate;blunt=dull, edgeless;transcend=surpass, exceed;defy=resist, confront;excerpt=extract, passage;yearn=desire, long;blaze=fire, flame;convergence=confluence, conjunction;frail=weak, feeble",
+38:"charge=obligation, duty;concentrate=pay attention, focus;determine=decide, resolve;count=calculate, compute;construct=build, erect;disapprove=condemn, oppose;instinct=gut feeling, intuition;permanent=eternal, everlasting;acceptable=satisfactory, agreeable;mutual=shared, common;companion=mate, partner;auditory=audible;disguise=camouflage, conceal;endure=bear, withstand;exclude=keep out, leave out;interfere=interrupt, disturb;graze=browse, pasture;wreck=demolish, destroy;incline=tend, slope;resentment=anger, fury;thrive=prosper, flourish;reservoir=repository, accumulation;indecision=hesitation, tentativeness;petition=appeal, plea;verify=confirm, prove;renovate=remodel, fix up;notorious=infamous;span=duration, period;intimidate=threaten, frighten;index=list, indicator;wander=drift, roam;eloquent=articulate, expressive;quota=allocation, share;amoral=neither moral nor immoral;caption=subtitle",
+39:"prove=verify, demonstrate;aware=conscious, attentive;foundation=basis, institution;deny=refute, contradict;discipline=restraint, regulation;infectious=contagious, transmissible;odd=strange, peculiar;declare=announce, proclaim;aptitude=talent, gift;cope=manage, handle;constitute=compose, make up;availability=opening, effectiveness;pressure=strain, burden;sympathy=compassion, pity;temporary=momentary, transitory;priest=religious ritual performer;fabric=textile, cloth;conscience=moral sense;rust=corrode;fright=fear, terror;faculty=teachers, capacity;barter=trade, exchange;shallow=superficial, hollow;devastate=ravage, ruin;regress=deteriorate, decline;affirm=assert, insist;deceit=fraud, deception;blunder=mistake, fault;tedious=boring, monotonous;gravity=force of attraction;overcharge=charge to excess;innumerable=countless, numerous;furious=angry, enraged;invisible=hidden, unseen;wagon=cart, carriage",
+40:"involve=entail, engage;responsibility=obligation, liability;conduct=perform, behavior;specialized=specific, technical;predator=hunter, killer;fiction=novel;launch=introduce, dispatch;incredible=unbelievable, stunning;mechanical=automatic;optimistic=positive;imaginary=fictitious, fantastic;stain=mark, spot;conserve=maintain, save;exploit=utilize, misuse;chronological=sequential, consecutive;shrink=decrease, diminish;legislation=law-making;contaminate=pollute;ally=associate, partner;anthropology=study of humans;blueprint=plan, draft;solemn=serious, earnest;contagious=infectious, spreading;endow=donate, contribute;enforce=execute, carry out;indispensable=essential, vital;plausible=reasonable, probable;prevalent=common, widespread;engrave=carve, inscribe;flush=blush, redness;lone=solitary, single;variable=changeable, unsteady;maximize=make as large as possible;synchronize=co-occur, coincide;nominal=formal, ostensible"
+};
+var app=document.getElementById("app"),timer=null,best={};
+try{best=JSON.parse(localStorage.getItem("synbest2")||"{}")}catch(e){}
+function pairs(n){return D[n].split(";").map(function(s){var p=s.split("=");return{w:p[0],s:p[1]}})}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function fmt(t){var m=Math.floor(t/60),s=(t%60).toFixed(1);return m+":"+(s<10?"0":"")+s}
+var RT=30,RUN=0;
+function split(l){var k=Math.ceil(l.length/10),z=Math.ceil(l.length/k),o=[];for(var i=0;i<k;i++)o.push(l.slice(i*z,(i+1)*z));return o}
+function cnt(o){return Object.keys(o).length}
+function menu(){RUN++;clearInterval(timer);var h='<h1>🍓 스피드 유의어 매칭</h1><p class="s">과를 고르면 10개 안팎씩 라운드가 이어져요. 라운드마다 30초! 시간이 끝나면 자동으로 다음 라운드로 넘어가고, 마지막엔 틀린·놓친 단어로 오답 라운드를 해요.</p><div class="g">';
+for(var n=31;n<=40;n++){h+='<button class="l" data-n="'+n+'"><b>'+n+'과</b><span>'+pairs(n).length+'단어 · '+split(pairs(n)).length+'라운드</span></button>'}
+app.innerHTML=h+'</div>';app.querySelectorAll(".l").forEach(function(b){b.onclick=function(){run(+b.dataset.n)}})}
+function seq(S,ch,i,tag,after){if(i<ch.length)play(S,ch[i],tag+(ch.length>1?' '+(i+1)+'/'+ch.length:''),function(){seq(S,ch,i+1,tag,after)});else after()}
+function run(n){RUN++;var S={n:n,tot:pairs(n).length,wr:{}};seq(S,split(shuf(pairs(n))),0,'라운드',function(){
+ S.first=S.tot-cnt(S.wr);S.miss=pairs(n).filter(function(p){return S.wr[p.w]});
+ 
+ review(S)})}
+function review(S){var id=RUN,w=pairs(S.n).filter(function(p){return S.wr[p.w]});
+ if(!w.length){var ml=S.miss.map(function(p){return '<div class="ml"><b>'+p.w+'</b> — '+p.s+'</div>'}).join('');
+  app.innerHTML='<div class="r"><div>'+S.n+'과 끝!</div><div class="big">'+S.first+' / '+S.tot+'</div><p>첫 도전에서 맞힌 단어 수'+(S.first==S.tot?'<br>🎉 모두 맞혔어요!':'<br>오답 라운드까지 모두 통과! 🍓')+'</p>'+(ml?'<p style="margin:0;font-size:15px;opacity:.7">헷갈렸던 단어</p>'+ml:'')+'<button id="ag">다시 하기</button><button id="mn">과 선택</button></div>';
+  document.getElementById("ag").onclick=function(){run(S.n)};document.getElementById("mn").onclick=menu;return}
+ app.innerHTML='<div class="r"><div>오답 라운드</div><div class="big">'+w.length+'개</div><p>틀리거나 놓친 단어만 모았어요.<br>다시 30초 안에 맞혀 보세요!</p><button id="go">시작</button><button id="mn">그만하기</button></div>';
+ document.getElementById("mn").onclick=menu;
+ document.getElementById("go").onclick=function(){S.wr={};seq(S,split(shuf(w)),0,'오답 라운드',function(){review(S)})}}
+function play(S,list,tag,next){clearInterval(timer);var id=RUN,L=shuf(list),R=shuf(list),sel=null,left=list.length,m={},fin=false,t0=Date.now();
+app.innerHTML='<div class="bar"><button id="bk">← 목록</button><span>'+tag+' · 남은 <span id="lf">'+left+'</span></span><span id="tm">'+RT+'</span></div><div class="tb"><i id="tf"></i></div><div class="cols"><div class="c" id="a"></div><div class="c" id="b"></div></div>';
+function el(x,k,box){var b=document.createElement("button");b.className="t";b.textContent=k=="w"?x.w:x.s;b.onclick=function(){click(b,x,k)};document.getElementById(box).appendChild(b)}
+L.forEach(function(x){el(x,"w","a")});R.forEach(function(x){el(x,"s","b")});
+document.getElementById("bk").onclick=menu;
+timer=setInterval(function(){var rem=RT-(Date.now()-t0)/1000;if(rem<=0){finish(false);return}
+ var tm=document.getElementById("tm");tm.textContent=Math.ceil(rem);tm.style.color=rem<=5?"var(--no)":"";document.getElementById("tf").style.width=(rem/RT*100)+"%"},100);
+function finish(ok){if(fin)return;fin=true;clearInterval(timer);if(!ok)list.forEach(function(p){if(!m[p.w])S.wr[p.w]=1});
+ var o=document.createElement("div");o.className="ov";o.textContent=ok?"완료! 🍓":"⏰ 시간 종료!";document.body.appendChild(o);
+ setTimeout(function(){o.remove();if(RUN===id)next()},1100)}
+function click(b,x,k){if(fin)return;
+ if(k=="w"){if(sel)sel.b.classList.remove("sel");sel={b:b,x:x};b.classList.add("sel");return}
+ if(!sel)return;
+ if(sel.x===x){sel.b.className="t done";b.className="t done";m[x.w]=1;sel=null;left--;document.getElementById("lf").textContent=left;if(!left)finish(true)}
+ else{S.wr[sel.x.w]=1;b.classList.add("bad");setTimeout(function(){b.classList.remove("bad")},300)}}}
+(function(){var m=["..ggggg..",".ggg.ggg.",".rrrrrrr.","rrsrrrsrr","rrrrsrrrr","rsrrrrrsr",".rrsrsrr.",".drrrrrd.","..drsrd..","...ddd..."],C={g:"#5cb85c",r:"#f0607f",d:"#c93a58",s:"#ffe27a"},r="";
+m.forEach(function(row,y){for(var x=0;x<9;x++){var c=C[row[x]];if(c)r+='<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+c+'"/>'}});
+var u='url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 10" shape-rendering="crispEdges">'+r+'</svg>')+'")';
+var f=document.createElement("div");f.style.cssText="position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden";
+for(var i=0;i<3;i++)for(var j=0;j<6;j++){var e=document.createElement("div"),s=3+Math.floor(Math.random()*2);e.style.cssText="position:absolute;width:"+9*s+"px;height:"+10*s+"px;image-rendering:pixelated;opacity:.9;background:"+u+" center/100% 100% no-repeat;left:"+((i+Math.random()*.7)*33)+"%;top:"+((j+Math.random()*.7)*16.6)+"%";f.appendChild(e)}
+document.body.prepend(f)})();
+function start(){RUN++;var m=["..ggggg..",".ggg.ggg.",".rrrrrrr.","rrsrrrsrr","rrrrsrrrr","rsrrrrrsr",".rrsrsrr.",".drrrrrd.","..drsrd..","...ddd..."],C={g:"#5cb85c",r:"#f0607f",d:"#c93a58",s:"#ffe27a"},r="";
+m.forEach(function(row,y){for(var x=0;x<9;x++){var c=C[row[x]];if(c)r+='<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+c+'"/>'}});
+app.innerHTML='<div class="st"><h1>🍓 스피드 유의어 매칭</h1><p>시작하겠습니까?</p><button id="sb" aria-label="시작"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 10" shape-rendering="crispEdges">'+r+'</svg></button><p class="s">딸기를 눌러서 시작하세요</p></div>';
+document.getElementById("sb").onclick=menu}
+start();
+</script></body></html>
